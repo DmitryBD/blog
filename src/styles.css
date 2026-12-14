@@ -1,0 +1,107 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-paper: #f7f5f0;
+  --color-surface: #ffffff;
+  --color-surface-2: #efece4;
+  --color-ink: #1b1d22;
+  --color-ink-2: #4a4f5a;
+  --color-ink-3: #7a808c;
+  --color-line: #dcd7cb;
+  --color-accent: #0b6e69;
+  --color-accent-soft: #d7ece9;
+  --color-warn: #b4531a;
+
+  --color-chart-slate: #475569;
+  --color-chart-orange: #c2410c;
+  --color-chart-violet: #7c3aed;
+  --color-chart-amber: #b7791f;
+  --color-chart-cyan: #0e7490;
+  --color-chart-rose: #be123c;
+  --color-chart-lime: #3f6212;
+
+  --color-terminal: #14161a;
+  --color-terminal-ink: #e6e6e6;
+  --color-terminal-muted: #8a8f98;
+
+  --font-serif: 'Newsreader', Georgia, serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+
+  --animate-pop: pop 0.3s ease-out;
+  --animate-fade: fade 0.25s ease-out;
+
+  @keyframes pop {
+    from {
+      transform: scale(0);
+    }
+  }
+
+  @keyframes fade {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+  }
+}
+
+/* Dark values of the chart colours, shared by dark mode and the always-dark terminal. */
+:root {
+  --chart-slate-dark: #a3b1c6;
+  --chart-orange-dark: #fb9a5b;
+  --chart-violet-dark: #b794f6;
+  --chart-amber-dark: #f2c14e;
+  --chart-cyan-dark: #4cc3e0;
+  --chart-rose-dark: #fb7190;
+  --chart-lime-dark: #9ccc65;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-paper: #121418;
+    --color-surface: #1a1d23;
+    --color-surface-2: #22262e;
+    --color-ink: #eceae4;
+    --color-ink-2: #b6b9c1;
+    --color-ink-3: #868b96;
+    --color-line: #30343d;
+    --color-accent: #4fc4bb;
+    --color-accent-soft: #173836;
+    --color-warn: #f0a46c;
+    --color-chart-slate: var(--chart-slate-dark);
+    --color-chart-orange: var(--chart-orange-dark);
+    --color-chart-violet: var(--chart-violet-dark);
+    --color-chart-amber: var(--chart-amber-dark);
+    --color-chart-cyan: var(--chart-cyan-dark);
+    --color-chart-rose: var(--chart-rose-dark);
+    --color-chart-lime: var(--chart-lime-dark);
+    color-scheme: dark;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply overflow-x-hidden bg-paper font-sans text-ink antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+}
+
+/* An always-dark panel: chart colours switch to their dark values inside it. */
+@utility terminal {
+  background-color: var(--color-terminal);
+  color: var(--color-terminal-ink);
+  --color-chart-slate: var(--chart-slate-dark);
+  --color-chart-orange: var(--chart-orange-dark);
+  --color-chart-violet: var(--chart-violet-dark);
+  --color-chart-amber: var(--chart-amber-dark);
+  --color-chart-cyan: var(--chart-cyan-dark);
+  --color-chart-rose: var(--chart-rose-dark);
+  --color-chart-lime: var(--chart-lime-dark);
+}
