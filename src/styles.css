@@ -24,9 +24,9 @@
   --color-terminal-ink: #e6e6e6;
   --color-terminal-muted: #8a8f98;
 
-  --font-serif: 'Newsreader', Georgia, serif;
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  --font-serif: 'Newsreader Variable', Georgia, serif;
+  --font-sans: 'Inter Variable', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, Menlo, monospace;
 
   --animate-pop: pop 0.3s ease-out;
   --animate-fade: fade 0.25s ease-out;
