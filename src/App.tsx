@@ -30,6 +30,9 @@ export function App() {
           <a href={site.github} target="_blank" rel="noreferrer">
             GitHub
           </a>
+          <a href={site.linkedin} target="_blank" rel="noreferrer">
+            LinkedIn
+          </a>
         </nav>
       </header>
       <main>{route.name === 'post' ? <Article slug={route.slug} /> : <Home />}</main>
