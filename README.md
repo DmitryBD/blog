@@ -1,45 +1,23 @@
-# blog
+# Personal Blog
 
-A small Markdown blog with interactive figures, built with Vite, React and Tailwind CSS 4, and deployed to GitHub Pages.
+This is my personal blog. I have spent years building software the familiar way, and lately I have been moving to AI development: agents that pick up tickets from the backlog, specifications that live where the team already works, and small tools I write to make the agents useful. Here I write down what that move looks like in practice: what works, what breaks, and what I would do differently next time.
 
-## Writing
+## Structure
 
-Each post is a folder under `src/posts/`:
+Every article has a folder of its own under `src/posts/`. The text lives in `index.md`, with the title, subtitle, date and tags at the top, and the interactive figures sit next to it in `graphs/`:
 
 ```
 src/posts/<slug>/
-  index.md          # the article, with front matter (title, subtitle, date, tags)
+  index.md
   graphs/
-    index.ts        # exports `graphs`: the figures this post uses
-    *.tsx           # one React component per figure, styled with Tailwind classes
 ```
 
-A fenced block tagged `graph` embeds a figure from the post's own `graphs/index.ts`:
+A figure is placed in the text with a fenced block tagged `graph` that names it. Everywhere else the article stays plain Markdown, so it reads just as well outside the site.
 
-````md
-```graph
-spec-graph
-```
-````
+## Development
 
-Any other Markdown renderer shows it as a plain code block, so the article stays portable. Posts without figures need only `index.md`.
-
-## Styling
-
-Tailwind classes live in the components. `src/styles.css` holds only the theme: colour tokens (with their dark-mode values), fonts and two keyframes. Markdown elements carry no classes, so `src/components/Markdown.tsx` maps each element to a styled one.
-
-## Running
-
-The project uses pnpm, pinned in `packageManager`; `corepack enable` picks the right version.
-
-```bash
-pnpm install
-pnpm dev
-pnpm format
-```
-
-`pnpm-workspace.yaml` holds the install policy: new releases are only installed once they are a day old, dependencies from Git or tarball URLs are blocked, a package whose publishing trust drops fails the install, and no dependency may run a build script unless it is listed in `allowBuilds`.
-
-## Deploying
-
-Push to `main` of a GitHub repository with Pages set to **GitHub Actions** as the source. `.github/workflows/pages.yml` builds with `BASE_PATH=/<repo>/` and publishes `dist/`. For a user site (`<user>.github.io`) set `BASE_PATH` to `/` in the workflow.
+- React, Tailwind CSS and Vite
+- Articles in Markdown, rendered with `react-markdown`
+- Self-hosted fonts: Inter, Newsreader and JetBrains Mono
+- pnpm for dependencies
+- Deployed to GitHub Pages with GitHub Actions on every push to `main`
